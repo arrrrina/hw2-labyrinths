@@ -19,8 +19,8 @@
 
         <!-- java and maven versions -->
         <maven.version>3.9.11</maven.version>
-        <java.release>24</java.release>
-        <jdk.version>24</jdk.version>
+        <java.release>22</java.release>
+        <jdk.version>22</jdk.version>
 
         <!-- annotations -->
         <jetbrains-annotations.version>26.0.2</jetbrains-annotations.version>
@@ -481,6 +481,7 @@
                     <artifactId>maven-jar-plugin</artifactId>
                     <version>${maven-jar-plugin.version}</version>
                 </plugin>
+
                 <plugin>
                     <groupId>org.apache.maven.plugins</groupId>
                     <artifactId>maven-pmd-plugin</artifactId>
@@ -610,6 +611,33 @@
                         <goals>
                             <goal>prepare-agent</goal>
                         </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-assembly-plugin</artifactId>
+                <version>3.7.1</version>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <mainClass>academy.Application</mainClass>
+                        </manifest>
+                    </archive>
+                    <descriptorRefs>
+                        <descriptorRef>jar-with-dependencies</descriptorRef>
+                    </descriptorRefs>
+                    <finalName>project-1.0</finalName>
+                    <appendAssemblyId>false</appendAssemblyId>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>make-assembly</id>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <phase>package</phase>
                     </execution>
                 </executions>
             </plugin>
